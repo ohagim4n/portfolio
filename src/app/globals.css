@@ -1,0 +1,429 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  --bg-obsidian: #07070c;
+  --bg-card: #11111a;
+  --border-subtle: rgba(168, 85, 247, 0.16);
+  --text-heading: #fafafa;
+  --text-body: #b4b4c4;
+  --accent-violet: #8b5cf6;
+  --accent-purple: #a855f7;
+  --accent-indigo: #6366f1;
+  --ease-out-expo: cubic-bezier(0.22, 1, 0.36, 1);
+}
+
+/* Bulletproof Base Layout: Zero Horizontal Scroll & Clean Tap Handling */
+html,
+body {
+  margin: 0;
+  padding: 0;
+  max-width: 100%;
+  overflow-x: clip;
+  background-color: var(--bg-obsidian);
+  color: var(--text-body);
+  font-family: "Inter", system-ui, -apple-system, sans-serif;
+  -webkit-text-size-adjust: 100%;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Prevent Fixed Navbar from Covering Section Headings on Anchor Jump */
+section[id] {
+  scroll-margin-top: 88px;
+}
+
+a,
+button,
+[role="button"],
+a:focus,
+a:active,
+a:focus-visible,
+button:focus,
+button:active,
+button:focus-visible,
+[role="button"]:focus,
+[role="button"]:active,
+[role="button"]:focus-visible {
+  touch-action: manipulation;
+  outline: none !important;
+  -webkit-tap-highlight-color: transparent;
+}
+
+/* Safe Horizontal Padding for Notched Mobile Screens */
+.safe-px {
+  padding-left: max(1.25rem, env(safe-area-inset-left));
+  padding-right: max(1.25rem, env(safe-area-inset-right));
+}
+
+@media (min-width: 640px) {
+  .safe-px {
+    padding-left: max(2rem, env(safe-area-inset-left));
+    padding-right: max(2rem, env(safe-area-inset-right));
+  }
+}
+
+/* Fluid Responsive Typography */
+.fluid-hero-title {
+  font-size: clamp(2.25rem, 7vw, 4.75rem);
+  line-height: 1.08;
+  letter-spacing: -0.035em;
+}
+
+.fluid-section-title {
+  font-size: clamp(1.65rem, 4vw, 2.5rem);
+  line-height: 1.15;
+  letter-spacing: -0.03em;
+}
+
+.fluid-hero-sub {
+  font-size: clamp(0.98rem, 1.9vw, 1.22rem);
+  line-height: 1.65;
+}
+
+/* Ambient Background Orbs Strictly Behind Content (z-index: 0) */
+.ambient-bg {
+  position: fixed;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  overflow: hidden;
+}
+
+.ambient-orb {
+  position: absolute;
+  border-radius: 9999px;
+  filter: blur(90px);
+  will-change: transform, opacity;
+}
+
+.orb-one {
+  width: min(560px, 85vw);
+  height: min(560px, 85vw);
+  top: -140px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    circle,
+    rgba(139, 92, 246, 0.22) 0%,
+    rgba(168, 85, 247, 0.08) 45%,
+    transparent 72%
+  );
+  animation: orbDriftOne 14s ease-in-out infinite;
+}
+
+.orb-two {
+  width: min(420px, 75vw);
+  height: min(420px, 75vw);
+  top: 220px;
+  right: -120px;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.16) 0%,
+    rgba(168, 85, 247, 0.05) 50%,
+    transparent 75%
+  );
+  animation: orbDriftTwo 17s ease-in-out infinite;
+}
+
+@keyframes orbDriftOne {
+  0%,
+  100% {
+    transform: translate(-50%, 0px) scale(1);
+    opacity: 0.9;
+  }
+  50% {
+    transform: translate(-50%, 22px) scale(1.06);
+    opacity: 1;
+  }
+}
+
+@keyframes orbDriftTwo {
+  0%,
+  100% {
+    transform: translate(0px, 0px) scale(1);
+    opacity: 0.75;
+  }
+  50% {
+    transform: translate(-20px, -18px) scale(1.08);
+    opacity: 0.95;
+  }
+}
+
+/* Top Scroll Progress Bar (z-index: 1002) */
+#scrollProgress {
+  position: fixed;
+  top: 0;
+  left: 0;
+  height: 3px;
+  width: 0%;
+  z-index: 1002;
+  background: linear-gradient(90deg, #6366f1 0%, #8b5cf6 50%, #a855f7 100%);
+  box-shadow: 0 0 12px rgba(139, 92, 246, 0.75);
+  transition: width 80ms linear;
+}
+
+/* Strictly Fixed Frosted Glass Navbar (z-index: 1000) */
+#navbar {
+  position: fixed;
+  top: 0;
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 1000;
+  padding-top: env(safe-area-inset-top);
+  background: rgba(7, 7, 12, 0.78);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid var(--border-subtle);
+  transition:
+    background-color 0.25s ease,
+    box-shadow 0.25s ease,
+    border-color 0.25s ease;
+}
+
+#navbar.is-scrolled {
+  background: rgba(7, 7, 12, 0.92);
+  border-bottom-color: rgba(168, 85, 247, 0.28);
+  box-shadow: 0 12px 32px -14px rgba(0, 0, 0, 0.8);
+}
+
+/* Mobile Drawer Backdrop & Panel: Strictly Hidden Until Toggled */
+#mobileBackdrop {
+  position: fixed;
+  inset: 0;
+  z-index: 998;
+  background: rgba(4, 4, 9, 0.65);
+  backdrop-filter: blur(4px);
+  -webkit-backdrop-filter: blur(4px);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transition:
+    opacity 0.28s ease,
+    visibility 0.28s ease;
+}
+
+#mobileBackdrop.is-open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+}
+
+#mobileMenu {
+  position: fixed;
+  top: calc(4rem + env(safe-area-inset-top));
+  left: 0;
+  right: 0;
+  width: 100%;
+  z-index: 999;
+  background: rgba(11, 11, 20, 0.96);
+  backdrop-filter: blur(16px);
+  -webkit-backdrop-filter: blur(16px);
+  border-bottom: 1px solid rgba(168, 85, 247, 0.22);
+  visibility: hidden;
+  opacity: 0;
+  pointer-events: none;
+  transform: translateY(-10px);
+  transition:
+    opacity 0.28s var(--ease-out-expo),
+    transform 0.28s var(--ease-out-expo),
+    visibility 0.28s ease;
+}
+
+#mobileMenu.is-open {
+  visibility: visible;
+  opacity: 1;
+  pointer-events: auto;
+  transform: translateY(0);
+}
+
+/* Main & Footer Above Ambient Background (z-index: 1) */
+main,
+footer {
+  position: relative;
+  z-index: 1;
+}
+
+/* Animated Purple-Violet-Indigo Gradient Text for "Pranav" */
+.gradient-name {
+  background: linear-gradient(
+    120deg,
+    #fafafa 0%,
+    #c084fc 32%,
+    #8b5cf6 66%,
+    #6366f1 100%
+  );
+  background-size: 220% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  color: transparent;
+  animation: gradientFlow 7s ease infinite;
+}
+
+@keyframes gradientFlow {
+  0%,
+  100% {
+    background-position: 0% 50%;
+  }
+  50% {
+    background-position: 100% 50%;
+  }
+}
+
+/* Primary CTA Gradient Button with Sheen Hover */
+.btn-primary-gradient {
+  position: relative;
+  overflow: hidden;
+  background: linear-gradient(135deg, #6366f1 0%, #8b5cf6 52%, #a855f7 100%);
+  box-shadow: 0 10px 28px -10px rgba(139, 92, 246, 0.7);
+  transition:
+    transform 0.28s var(--ease-out-expo),
+    box-shadow 0.28s var(--ease-out-expo),
+    filter 0.25s ease;
+}
+
+.btn-primary-gradient::after {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: -130%;
+  width: 85%;
+  height: 100%;
+  background: linear-gradient(
+    105deg,
+    transparent 20%,
+    rgba(255, 255, 255, 0.28) 50%,
+    transparent 80%
+  );
+  transition: left 0.6s var(--ease-out-expo);
+}
+
+.btn-primary-gradient:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 14px 34px -8px rgba(168, 85, 247, 0.85);
+  filter: brightness(1.06);
+}
+
+.btn-primary-gradient:hover::after {
+  left: 145%;
+}
+
+/* Dark Surface Card with Purple Hover Border Glow & Lift */
+.dark-card {
+  position: relative;
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition:
+    transform 0.32s var(--ease-out-expo),
+    border-color 0.32s ease,
+    box-shadow 0.32s var(--ease-out-expo);
+}
+
+.dark-card:hover {
+  transform: translateY(-4px);
+  border-color: rgba(168, 85, 247, 0.55);
+  box-shadow: 0 18px 38px -18px rgba(139, 92, 246, 0.45);
+}
+
+/* Skill Pill Hover Glow */
+.skill-pill {
+  background-color: var(--bg-card);
+  border: 1px solid var(--border-subtle);
+  transition:
+    transform 0.25s var(--ease-out-expo),
+    border-color 0.25s ease,
+    background-color 0.25s ease,
+    color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+.skill-pill:hover {
+  transform: translateY(-2px);
+  border-color: rgba(168, 85, 247, 0.65);
+  background-color: rgba(139, 92, 246, 0.14);
+  color: #fafafa;
+  box-shadow: 0 8px 20px -10px rgba(139, 92, 246, 0.7);
+}
+
+/* Navbar Click, Focus & Active Light Grey Rectangular Highlight (No Border or Outline Line) */
+#navbar a,
+#navbar button,
+#mobileMenu a {
+  -webkit-tap-highlight-color: transparent;
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+  transition:
+    background-color 0.2s ease,
+    color 0.2s ease;
+}
+
+#navbar a:focus,
+#navbar button:focus,
+#mobileMenu a:focus {
+  border: none !important;
+  outline: none !important;
+  box-shadow: none !important;
+}
+
+#navbar a:active,
+#navbar button:active,
+#mobileMenu a:active,
+.nav-link.active,
+.mobile-link.active {
+  background: rgba(212, 212, 216, 0.22);
+  border: none !important;
+  outline: none !important;
+  color: #ffffff;
+}
+
+#navbar a:focus-visible,
+#navbar button:focus-visible,
+#mobileMenu a:focus-visible {
+  background: rgba(212, 212, 216, 0.22);
+  border: none !important;
+  outline: none !important;
+  color: #ffffff;
+}
+
+.nav-link:hover:not(.active),
+.mobile-link:hover:not(.active) {
+  background: rgba(212, 212, 216, 0.1);
+  color: #ffffff;
+}
+
+/*
+ * CRITICAL VISIBILITY GUARANTEE:
+ * All .animate-on-scroll elements are 100% VISIBLE (opacity: 1) by default.
+ * Only elements explicitly marked .is-pending-reveal by JS (below the fold)
+ * apply a subtle transform transition, and a 400ms safety timer guarantees visibility.
+ */
+.animate-on-scroll {
+  opacity: 1;
+  transform: none;
+  transition:
+    opacity 0.55s var(--ease-out-expo),
+    transform 0.55s var(--ease-out-expo);
+}
+
+.animate-on-scroll.is-pending-reveal {
+  opacity: 0.25;
+  transform: translateY(16px);
+}
+
+/* Respect Reduced Motion Preferences */
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+  .animate-on-scroll.is-pending-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+}
