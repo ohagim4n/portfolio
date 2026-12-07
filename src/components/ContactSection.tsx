@@ -249,7 +249,7 @@ export default function ContactSection() {
           </a>
 
           <a
-            href="https://linkedin.com"
+            href="https://www.linkedin.com/in/pranav-ck-6a7108353"
             target="_blank"
             rel="noopener noreferrer"
             className="inline-flex items-center justify-center gap-2.5 min-h-[44px] px-5 py-2.5 rounded-full bg-[#11111a] hover:bg-[#8b5cf6]/15 active:scale-95 border border-[#a855f7]/20 hover:border-[#a855f7]/70 text-sm font-medium text-[#e4e4ef] hover:text-[#fafafa] transition-all hover:-translate-y-0.5"
