@@ -23,7 +23,7 @@ const PROJECTS: Project[] = [
     description:
       "Full-stack system with a React frontend and Django backend featuring appointment booking, doctor panel, patient dashboard, and pharmacy/billing modules. Built role-based authentication (admin, doctors, patients) with REST APIs tested in Postman, and resolved a critical foreign key data mapping bug.",
     tags: ["React", "Django", "SQLite", "Django ORM"],
-    statusNote: "GitHub & Live Demo — Coming Soon",
+    liveUrl: "https://hmsreact-8ng05fddb-ohagim4n.vercel.app/",
   },
 ];
 
